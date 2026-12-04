@@ -1,9 +1,9 @@
 schema: spec-driven
 
 context: |
-  Prova de conceito InvoiceRecognizerIA. A tela envia a foto de uma nota fiscal Electrolux para um backend .NET. O .NET pede a extracao a uma lib Node. A lib le a imagem com OCR e classifica as linhas com TensorFlow.js. O JSON volta para o .NET cadastrar o produto.
+  Prova de conceito InvoiceRecognizerIA. A tela envia a foto de uma nota fiscal para um backend .NET. O .NET pede a extracao a uma lib Node. A lib le a imagem com OCR e classifica as linhas com TensorFlow.js. O JSON volta para o .NET cadastrar o produto.
 
-  Raiz do repositorio: C:\SENSEDIA\ELECTROLUX\InvoiceRecognizerIA. models/, data/ e uploads/ ficam nessa raiz, nao na pasta do csproj. data/ e so cache de OCR. O banco nao e arquivo do repositorio.
+  Raiz do repositorio: a pasta deste repositorio. models/, data/ e uploads/ ficam nessa raiz, nao na pasta do csproj. data/ e so cache de OCR. O banco nao e arquivo do repositorio.
 
   Decisoes travadas:
   - API ASP.NET Core, target net10.0, porta 4318, sem autenticacao. Build com SDK estavel 10.0.x. global.json na raiz usa rollForward latestFeature e allowPrerelease false, para nao selecionar o SDK 11 preview ou RC.
@@ -12,7 +12,7 @@ context: |
   - Banco: SQL Server 2022 Express local, instancia localhost\SQLEXPRESS, edition Express 16.0.1000.6, servico em execucao. Database InvoiceRecognizer. Driver Microsoft.Data.SqlClient 8.0.0. Autenticacao do Windows (Trusted_Connection). Sem senha no repositorio. TrustServerCertificate so porque o Express local nao tem certificado confiavel. A lib nao abre o banco. Nao usar SQLite nem arquivo nota.db.
   - TensorFlow.js puro (@tensorflow/tfjs), sem compilacao nativa. O modelo classifica linhas ja lidas. Nao le pixel.
   - OCR tesseract.js, idioma por.
-  - Pesos e model.json em models/electrolux-nota/vN/. Ponteiro da versao em uso: models/published.txt. Metadados da versao: result.json com name, folder e accuracy.
+  - Pesos e model.json em models/invoice-note/vN/. Ponteiro da versao em uso: models/published.txt. Metadados da versao: result.json com name, folder e accuracy.
   - O treino roda na lib. Publicar uma versao nova e decisao do .NET. Uma nota enviada nao reensina o modelo.
   - No maximo uma versao com status published. O outro status e archived.
   - Idioma do codigo: rotas, propriedades JSON, tabelas, colunas, funcoes, classes, arquivos de codigo e labels do modelo em ingles. Texto mostrado a pessoa permanece em portugues, inclusive o valor da propriedade error. Palavras procuradas no texto da nota (cnpj, nfe, emissao, filtro, qtd) ficam como no documento.

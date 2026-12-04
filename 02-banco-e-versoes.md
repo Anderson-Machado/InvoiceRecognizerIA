@@ -82,7 +82,7 @@ CREATE TABLE dbo.corrections (
 - `PublishVersion(name, folder, accuracy)`
 - `ListVersions()`
 
-`PublishVersion` arquiva a versão publicada anterior, insere a nova com status `published` e grava a pasta em `models/published.txt`. Crie a pasta `models` se ela não existir. `folder` é relativa à raiz do repositório, por exemplo `models/electrolux-nota/v1`.
+`PublishVersion` arquiva a versão publicada anterior, insere a nova com status `published` e grava a pasta em `models/published.txt`. Crie a pasta `models` se ela não existir. `folder` é relativa à raiz do repositório, por exemplo `models/invoice-note/v1`.
 
 ## API
 
@@ -101,7 +101,7 @@ Quando existir uma publicada, responda:
   "published": {
     "id": 1,
     "name": "v1",
-    "folder": "models/electrolux-nota/v1",
+    "folder": "models/invoice-note/v1",
     "accuracy": 0.97,
     "createdAt": "2026-12-02T23:00:00.000Z"
   }

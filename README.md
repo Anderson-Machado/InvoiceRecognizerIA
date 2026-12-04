@@ -1,14 +1,8 @@
 # InvoiceRecognizerIA
 
-Prova de conceito para extrair itens de nota fiscal da Electrolux e cadastrar produto. A tela chama um backend .NET. O .NET aciona uma lib Node, e essa lib usa TensorFlow.js.
+Prova de conceito para extrair itens de nota fiscal e cadastrar produto. A tela chama um backend .NET. O .NET aciona uma lib Node, e essa lib usa TensorFlow.js.
 
-Pasta de trabalho na sua máquina:
-
-```text
-C:\SENSEDIA\ELECTROLUX\InvoiceRecognizerIA
-```
-
-Copie este repositório para essa pasta e implemente uma spec por vez, na ordem. Cada spec termina com a API ainda subindo na sua máquina. Não antecipe o código da spec seguinte.
+A pasta de trabalho é a raiz deste repositório. Implemente uma spec por vez, na ordem. Cada spec termina com a API ainda subindo na sua máquina. Não antecipe o código da spec seguinte.
 
 ## Ordem
 
@@ -27,7 +21,7 @@ Copie este repositório para essa pasta e implemente uma spec por vez, na ordem.
 
 1. Leia a spec inteira antes de escrever código.
 2. Implemente só os arquivos listados nela.
-3. Rode a verificação no final da spec, no PowerShell, dentro de `C:\SENSEDIA\ELECTROLUX\InvoiceRecognizerIA`.
+3. Rode a verificação no final da spec, no PowerShell, na raiz do repositório.
 4. Só então abra a próxima.
 
 Requisitos de máquina: SDK .NET 10 estável (linha `10.0.x`, não o SDK 11 preview ou RC), Node.js 22 ou superior, Windows com PowerShell.

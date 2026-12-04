@@ -24,7 +24,6 @@ Dependência nova da lib: `tesseract.js`. Script `verify`: `node src/verify-extr
 `fixtures/sample-invoice.txt`, na raiz do repositório, com estas linhas e uma chave fictícia de 44 dígitos:
 
 ```text
-ELECTROLUX
 CNPJ 12.345.678/0001-90
 NF-e 000123456
 Emissao 15/03/2026

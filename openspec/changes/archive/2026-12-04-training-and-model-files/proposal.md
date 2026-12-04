@@ -6,7 +6,7 @@ O catálogo de versões existe, mas ainda não há modelo em disco nem versão p
 
 ## What Changes
 
-- A lib passa a treinar um classificador de linhas com `@tensorflow/tfjs` e a gravar `model.json`, `weights.bin` e `result.json` em `models/electrolux-nota/vN/`.
+- A lib passa a treinar um classificador de linhas com `@tensorflow/tfjs` e a gravar `model.json`, `weights.bin` e `result.json` em `models/invoice-note/vN/`.
 - `npm run train` imprime `{ name, folder, accuracy }` e, se `models/published.txt` ainda não existir, grava nele a pasta da versão treinada.
 - Na subida da API, se não houver versão publicada e `models/published.txt` existir, o .NET lê o `result.json` dessa pasta e chama `PublishVersion`.
 - Um segundo treino cria `v2` e não troca a versão publicada.

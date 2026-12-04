@@ -6,9 +6,9 @@
 
 ## 2. Treino
 
-- [x] 2.1 Criar `lib/src/features.js` com o vetor de 46 posições descrito no design: normalização em minúsculas e sem acento, seis sinais numéricos, oito flags de palavra e 32 trigramas. Verificar que o arquivo exporta essa função e não abre banco.
+- [x] 2.1 Criar `lib/src/features.js` com o vetor de 45 posições descrito no design: normalização em minúsculas e sem acento, seis sinais numéricos, sete flags de palavra e 32 trigramas. Verificar que o arquivo exporta essa função e não abre banco.
 - [x] 2.2 Criar `lib/src/modelIo.js` para gravar e ler `model.json`, `weights.bin` e `result.json` no formato layers, com caminhos a partir da raiz do repositório. Verificar que `model.json` previsto contém `format` igual a `layers-model` e `weightsManifest` apontando para `weights.bin`.
-- [x] 2.3 Criar `lib/src/train.js` exportando `train`, gerando pelo menos 80 linhas por classe, separando 20% para teste fora do `fit`, e usando a rede `32 relu`, `16 relu`, `7 softmax`, `adam` `0.01`, 40 épocas. O nome é `vN` pela contagem de pastas em `models/electrolux-nota`. Gravar `models/published.txt` só quando ele não existir. O script imprime `{ name, folder, accuracy }`. Verificar que o arquivo não referencia SQL Server.
+- [x] 2.3 Criar `lib/src/train.js` exportando `train`, gerando pelo menos 80 linhas por classe, separando 20% para teste fora do `fit`, e usando a rede `32 relu`, `16 relu`, `7 softmax`, `adam` `0.01`, 40 épocas. O nome é `vN` pela contagem de pastas em `models/invoice-note`. Gravar `models/published.txt` só quando ele não existir. O script imprime `{ name, folder, accuracy }`. Verificar que o arquivo não referencia SQL Server.
 
 ## 3. Registro na subida
 
