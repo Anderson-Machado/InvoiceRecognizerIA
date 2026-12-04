@@ -3,9 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "train": "node src/train.js"
+    "train": "node src/train.js",
+    "verify": "node src/verify-extraction.js"
   },
   "dependencies": {
-    "@tensorflow/tfjs": "4.22.0"
+    "@tensorflow/tfjs": "4.22.0",
+    "tesseract.js": "7.0.0"
   }
 }
