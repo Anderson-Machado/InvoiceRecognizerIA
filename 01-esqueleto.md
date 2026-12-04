@@ -4,11 +4,7 @@ Sobe a API .NET e prova a ponte com a lib Node. Ainda não existe modelo, banco 
 
 ## Pré-requisito
 
-A spec 00 foi lida. A pasta do projeto é:
-
-```text
-C:\SENSEDIA\ELECTROLUX\InvoiceRecognizerIA
-```
+A spec 00 foi lida. A pasta do projeto é a raiz deste repositório.
 
 ```powershell
 dotnet --version

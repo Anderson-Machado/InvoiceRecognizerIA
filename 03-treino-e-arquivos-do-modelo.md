@@ -34,7 +34,7 @@ Cada exemplo é uma linha de nota. O vetor de entrada tem tamanho fixo, montado 
 - 1 se a linha casar com CNPJ `99.999.999/9999-99`, senão 0
 - 1 se casar com data `dd/mm/aaaa`, senão 0
 - 1 se casar com valor brasileiro `1.234,56`, senão 0
-- uma flag para cada palavra: `chave`, `cnpj`, `nfe`, `emissao`, `total`, `electrolux`, `filtro`, `qtd`
+- uma flag para cada palavra: `chave`, `cnpj`, `nfe`, `emissao`, `total`, `filtro`, `qtd`
 - 32 posições de trigrama de caracteres, com hash simples (`código % 32`), contagem normalizada pelo tamanho da linha
 
 Normalize o texto antes: minúsculas, sem acento.
@@ -69,16 +69,16 @@ dense 7, softmax
 `lib/src/modelIo.js` grava e lê o formato layers do TensorFlow.js, com caminhos a partir da raiz do repositório:
 
 ```text
-models/electrolux-nota/v1/model.json
-models/electrolux-nota/v1/weights.bin
-models/electrolux-nota/v1/result.json
+models/invoice-note/v1/model.json
+models/invoice-note/v1/weights.bin
+models/invoice-note/v1/result.json
 ```
 
 `model.json` contém `modelTopology`, `format: "layers-model"` e `weightsManifest` apontando para `weights.bin`.
 
-`result.json` contém `name`, `folder` e `accuracy`. A pasta é relativa à raiz, por exemplo `models/electrolux-nota/v1`.
+`result.json` contém `name`, `folder` e `accuracy`. A pasta é relativa à raiz, por exemplo `models/invoice-note/v1`.
 
-O nome da versão é `vN`, com N igual à quantidade de pastas já existentes em `models/electrolux-nota` mais um.
+O nome da versão é `vN`, com N igual à quantidade de pastas já existentes em `models/invoice-note` mais um.
 
 Se `models/published.txt` ainda não existir, o treino grava nele a pasta desta versão. Se já existir, o treino não mexe nesse arquivo.
 

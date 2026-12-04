@@ -36,14 +36,14 @@ A tabela `versions` MUST aceitar somente os status `published` e `archived`. O s
 - **THEN** a resposta é `200` e o corpo é `{ "published": null }`
 
 #### Scenario: One published version
-- **WHEN** um cliente chama `GET /api/model` e existe uma versão publicada com id `1`, name `v1`, folder `models/electrolux-nota/v1` e accuracy `0.97`
+- **WHEN** um cliente chama `GET /api/model` e existe uma versão publicada com id `1`, name `v1`, folder `models/invoice-note/v1` e accuracy `0.97`
 - **THEN** a resposta é `200` e `published` contém esses valores, com `createdAt` em ISO-8601 UTC
 
 ### Requirement: Publishing records the folder pointer
 Ao registrar uma versão publicada, o sistema MUST gravar o folder relativo à raiz do repositório em `models/published.txt` e MUST criar a pasta `models` se ela não existir. Subir a API e chamar `GET /api/model` sem registrar versão MUST NOT criar arquivo em `models/`.
 
 #### Scenario: Version is published
-- **WHEN** o processo registra como publicada a versão cujo folder é `models/electrolux-nota/v1`
+- **WHEN** o processo registra como publicada a versão cujo folder é `models/invoice-note/v1`
 - **THEN** `models/published.txt` existe na raiz do repositório e o conteúdo é esse folder
 
 #### Scenario: Model route without a published version

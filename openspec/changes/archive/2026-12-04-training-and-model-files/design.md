@@ -24,9 +24,9 @@ A API já sobe em `net10.0` na porta `4318`, cria o database e expõe `GET /api/
 
 Alternativa considerada: `@tensorflow/tfjs-node`. Foi descartada porque a visão trava TensorFlow.js puro, sem compilação nativa. A gravação em disco usa o `IOHandler` do pacote puro e o `fs` do Node, não o handler de arquivo do pacote nativo.
 
-### Vetor fixo de 46 posições
+### Vetor fixo de 45 posições
 
-`lib/src/features.js` normaliza a linha para minúsculas e sem acento, e devolve um vetor nesta ordem: tamanho dividido por 200 com teto 1, proporção de dígitos, flag de 44 dígitos seguidos, flag de CNPJ, flag de data `dd/mm/aaaa`, flag de valor `1.234,56`, oito flags das palavras `chave`, `cnpj`, `nfe`, `emissao`, `total`, `electrolux`, `filtro` e `qtd`, e 32 contagens de trigrama. O hash do trigrama é `código % 32`, e cada contagem é dividida pelo tamanho da linha. Linha vazia não divide por zero: as contagens ficam em zero.
+`lib/src/features.js` normaliza a linha para minúsculas e sem acento, e devolve um vetor nesta ordem: tamanho dividido por 200 com teto 1, proporção de dígitos, flag de 44 dígitos seguidos, flag de CNPJ, flag de data `dd/mm/aaaa`, flag de valor `1.234,56`, sete flags das palavras `chave`, `cnpj`, `nfe`, `emissao`, `total`, `filtro` e `qtd`, e 32 contagens de trigrama. O hash do trigrama é `código % 32`, e cada contagem é dividida pelo tamanho da linha. Linha vazia não divide por zero: as contagens ficam em zero.
 
 A rede é `dense 32 relu`, `dense 16 relu`, `dense 7 softmax`. Otimizador `adam` com taxa `0.01`, loss `categoricalCrossentropy`, métrica `accuracy`, 40 épocas. As classes, nesta ordem, são `accessKey`, `taxId`, `number`, `date`, `item`, `total`, `other`.
 
@@ -34,11 +34,11 @@ A rede é `dense 32 relu`, `dense 16 relu`, `dense 7 softmax`. Otimizador `adam`
 
 `lib/src/train.js` gera pelo menos 80 linhas por classe, variando números, códigos e descrições, inclusive os exemplos de nota da spec de origem. Embaralha, separa 20% como teste e chama `fit` só com o restante. A acurácia gravada e impressa é a do teste. A função exportada `train` devolve `{ name, folder, accuracy }`. O script chama essa função e imprime o objeto. A raiz do repositório é o diretório pai de `lib`, resolvida a partir de `import.meta.url`, não a partir do diretório de trabalho.
 
-O nome `vN` conta os diretórios já presentes em `models/electrolux-nota`. A primeira execução, com a pasta ausente, é `v1`.
+O nome `vN` conta os diretórios já presentes em `models/invoice-note`. A primeira execução, com a pasta ausente, é `v1`.
 
 ### Arquivos da versão e o ponteiro
 
-`lib/src/modelIo.js` grava `model.json` no formato layers: `modelTopology`, `format: "layers-model"` e `weightsManifest` com `paths: ["weights.bin"]`. Os bytes dos pesos vão para `weights.bin`. `result.json` guarda `name`, `folder` e `accuracy`. `folder` é relativo à raiz, por exemplo `models/electrolux-nota/v1`.
+`lib/src/modelIo.js` grava `model.json` no formato layers: `modelTopology`, `format: "layers-model"` e `weightsManifest` com `paths: ["weights.bin"]`. Os bytes dos pesos vão para `weights.bin`. `result.json` guarda `name`, `folder` e `accuracy`. `folder` é relativo à raiz, por exemplo `models/invoice-note/v1`.
 
 `models/published.txt` só é criado quando não existe. O conteúdo é o `folder`, sem linha extra. Um treino seguinte não abre esse arquivo para escrita.
 
@@ -57,4 +57,4 @@ Depois de `EnsureCreated`, `Program.cs` lê `GetPublishedVersion`. Se houver fic
 
 ## Migration Plan
 
-Na raiz, entrar em `lib`, rodar `npm install` e `npm run train`, voltar à raiz e subir a API. Consultar `GET /api/model`. Rodar o treino de novo, reiniciar a API e consultar outra vez. Para desfazer, parar a API, remover os arquivos desta change e apagar `models/electrolux-nota` e `models/published.txt` criados pelo treino. A linha publicada no banco, se tiver sido criada por esta change, pode ser removida junto com esse desfazer.
+Na raiz, entrar em `lib`, rodar `npm install` e `npm run train`, voltar à raiz e subir a API. Consultar `GET /api/model`. Rodar o treino de novo, reiniciar a API e consultar outra vez. Para desfazer, parar a API, remover os arquivos desta change e apagar `models/invoice-note` e `models/published.txt` criados pelo treino. A linha publicada no banco, se tiver sido criada por esta change, pode ser removida junto com esse desfazer.

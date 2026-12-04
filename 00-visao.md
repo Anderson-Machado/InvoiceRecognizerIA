@@ -8,9 +8,7 @@ A tela envia a foto da nota para um backend .NET. O .NET pede a extração para 
 
 ## Caminho
 
-```text
-C:\SENSEDIA\ELECTROLUX\InvoiceRecognizerIA
-```
+A raiz deste repositório.
 
 ## Fluxo
 
@@ -34,7 +32,7 @@ O Jering é o pacote NuGet que sobe um Node dentro do processo .NET. Ele não im
 | --- | --- |
 | API HTTP, banco, upload, cadastro | Projeto `src/InvoiceRecognizer.Api` |
 | OCR, TensorFlow.js, treino, parser | Pasta `lib` |
-| Pesos e `model.json` | Arquivo em `models/electrolux-nota/vN/` |
+| Pesos e `model.json` | Arquivo em `models/invoice-note/vN/` |
 | Ponteiro da versão em uso | `models/published.txt` |
 | Ficha da versão, notas, produtos, correções | SQL Server Express local, banco `InvoiceRecognizer`, aberto só pelo .NET |
 | Foto da nota | Arquivo em `uploads/` |
