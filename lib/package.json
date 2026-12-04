@@ -1,5 +1,11 @@
 {
   "name": "invoice-recognizer-lib",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "train": "node src/train.js"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "4.22.0"
+  }
 }
