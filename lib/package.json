@@ -1,0 +1,5 @@
+{
+  "name": "invoice-recognizer-lib",
+  "private": true,
+  "type": "module"
+}
