@@ -1,0 +1,38 @@
+schema: spec-driven
+
+context: |
+  Prova de conceito InvoiceRecognizerIA. A tela envia a foto de uma nota fiscal Electrolux para um backend .NET. O .NET pede a extracao a uma lib Node. A lib le a imagem com OCR e classifica as linhas com TensorFlow.js. O JSON volta para o .NET cadastrar o produto.
+
+  Raiz do repositorio: C:\SENSEDIA\ELECTROLUX\InvoiceRecognizerIA. models/, data/ e uploads/ ficam nessa raiz, nao na pasta do csproj. data/ e so cache de OCR. O banco nao e arquivo do repositorio.
+
+  Decisoes travadas:
+  - API ASP.NET Core, target net10.0, porta 4318, sem autenticacao. Build com SDK estavel 10.0.x. global.json na raiz usa rollForward latestFeature e allowPrerelease false, para nao selecionar o SDK 11 preview ou RC.
+  - Ponte Jering.Javascript.NodeJS 7.0.0. A funcao exposta fica em lib/bridge.cjs: o primeiro argumento e o callback e o sucesso sai em callback(null, valor).
+  - Lib Node.js 22+, ESM em lib/src. bridge.cjs faz import() desses arquivos. Quem importa TensorFlow.js e a lib, nao o Jering e nao a tela.
+  - Banco: SQL Server 2022 Express local, instancia localhost\SQLEXPRESS, edition Express 16.0.1000.6, servico em execucao. Database InvoiceRecognizer. Driver Microsoft.Data.SqlClient 8.0.0. Autenticacao do Windows (Trusted_Connection). Sem senha no repositorio. TrustServerCertificate so porque o Express local nao tem certificado confiavel. A lib nao abre o banco. Nao usar SQLite nem arquivo nota.db.
+  - TensorFlow.js puro (@tensorflow/tfjs), sem compilacao nativa. O modelo classifica linhas ja lidas. Nao le pixel.
+  - OCR tesseract.js, idioma por.
+  - Pesos e model.json em models/electrolux-nota/vN/. Ponteiro da versao em uso: models/published.txt. Metadados da versao: result.json com name, folder e accuracy.
+  - O treino roda na lib. Publicar uma versao nova e decisao do .NET. Uma nota enviada nao reensina o modelo.
+  - No maximo uma versao com status published. O outro status e archived.
+  - Idioma do codigo: rotas, propriedades JSON, tabelas, colunas, funcoes, classes, arquivos de codigo e labels do modelo em ingles. Texto mostrado a pessoa permanece em portugues, inclusive o valor da propriedade error. Palavras procuradas no texto da nota (cnpj, nfe, emissao, filtro, qtd) ficam como no documento.
+  - Rotas: GET /api/health, GET /api/model, POST /api/invoices, GET /api/invoices/{id}, POST /api/invoices/{id}/products, GET /api/products, POST /api/invoices/{id}/corrections, POST /api/training.
+
+  Fora do POC: detector de blocos por pixel, treino dentro do POST /api/invoices, weights.bin dentro do SQL Server, TensorFlow.js na tela, autenticacao de cliente.
+
+  Ordem de construcao, uma change por vez, sem antecipar a seguinte: 01 esqueleto, 02 banco e versoes, 03 treino, 04 extracao, 05 API de notas, 06 tela, 07 correcoes e nova versao. Cada change termina com a API ainda subindo na maquina, quando a spec de origem exige isso.
+
+  Documentos de origem na raiz: 00-visao.md a 07-correcoes-e-nova-versao.md. Requisitos de maquina: SDK .NET 10 estavel (10.0.x), Node.js 22 ou superior, Windows com PowerShell. Ultima versao estavel publicada do .NET 10 em 10/11/2026: runtime 10.0.15, SDK 10.0.404. Nesta maquina o SDK estavel instalado e 10.0.402 e o runtime 10.0.13. O comando dotnet sem global.json escolhe 11.0.100-rc.2, que nao entra no build.
+
+rules:
+  proposal:
+    - Uma spec numerada por change. Nao antecipe comportamento da spec seguinte.
+    - Inclua Non-goals com o que a spec de origem marca como fora.
+  design:
+    - Preserve as decisoes travadas da visao. Nao troque stack, porta, ponte nem dono do banco.
+    - Rotas, JSON, tabelas, colunas e identificadores em ingles. Nao traduza o texto da tela.
+  specs:
+    - Requisitos observaveis, com os cenarios de aceite da spec de origem.
+  tasks:
+    - Liste apenas os arquivos da spec corrente.
+    - A ultima tarefa e a verificacao descrita na spec, em PowerShell, na raiz do repositorio.
