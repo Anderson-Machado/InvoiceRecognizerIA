@@ -1,3 +1,4 @@
+using System.Text.Json;
 using InvoiceRecognizer.Api;
 using Jering.Javascript.NodeJS;
 
@@ -10,6 +11,7 @@ var connectionString = builder.Configuration.GetConnectionString("InvoiceRecogni
 
 var invoiceDb = new InvoiceDb(connectionString, repoRoot);
 invoiceDb.EnsureCreated();
+PublishPointedVersion(invoiceDb, repoRoot);
 
 builder.Services.AddNodeJS();
 builder.Services.Configure<NodeJSProcessOptions>(options =>
@@ -53,3 +55,28 @@ app.MapGet("/api/health", async (INodeJSService nodeJs) =>
 });
 
 app.Run();
+
+static void PublishPointedVersion(InvoiceDb db, string repoRoot)
+{
+    if (db.GetPublishedVersion() is not null)
+    {
+        return;
+    }
+
+    var pointerPath = Path.Combine(repoRoot, "models", "published.txt");
+    if (!File.Exists(pointerPath))
+    {
+        return;
+    }
+
+    var folder = File.ReadAllText(pointerPath).Trim();
+    var resultPath = Path.Combine(repoRoot, folder.Replace('/', Path.DirectorySeparatorChar), "result.json");
+    using var result = JsonDocument.Parse(File.ReadAllText(resultPath));
+    var root = result.RootElement;
+    var name = root.GetProperty("name").GetString()
+        ?? throw new InvalidOperationException("result.json has no name.");
+    var resultFolder = root.GetProperty("folder").GetString()
+        ?? throw new InvalidOperationException("result.json has no folder.");
+    var accuracy = root.GetProperty("accuracy").GetDouble();
+    db.PublishVersion(name, resultFolder, accuracy);
+}
